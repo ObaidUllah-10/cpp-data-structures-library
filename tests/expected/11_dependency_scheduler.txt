@@ -1,0 +1,5 @@
+configure
+compile
+test
+package
+cycle detected after adding package -> compile: true

@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+project(cppds_consumer LANGUAGES CXX)
+find_package(cppds 1 CONFIG REQUIRED)
+add_executable(consumer main.cpp)
+target_link_libraries(consumer PRIVATE cppds::cppds)
+enable_testing()
+add_test(NAME installed_package_consumer COMMAND consumer)

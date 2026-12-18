@@ -1,0 +1,3 @@
+visit: home
+page 2 cached: false; page 1 cached: true
+page 1: updated home

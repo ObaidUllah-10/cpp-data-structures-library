@@ -1,0 +1,4 @@
+sum [1,4): 18; after adding 3 at index 2: 21
+updated minimum [1,4): -5
+original minimum [1,4): 4
+ordered merge: data structures

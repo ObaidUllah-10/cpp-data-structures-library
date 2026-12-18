@@ -1,0 +1,3 @@
+stack: 20; queue: 10; max heap: 9; min heap: 2
+sorted odd values: 1 3 5
+square sum: 35; found 3: true

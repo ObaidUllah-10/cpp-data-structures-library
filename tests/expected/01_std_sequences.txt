@@ -1,0 +1,4 @@
+vector: 10 20 30 40
+deque endpoints: 10 40
+playlist: [intro] [main song] [outro]
+forward_list: 1 2 3

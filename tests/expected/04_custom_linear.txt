@@ -1,0 +1,5 @@
+dynamic array: 10 20 30 10
+reversed list: 3 1
+undo: typed B
+next job: first
+full buffer accepts 9: false; front after wraparound: 8

@@ -1,0 +1,9 @@
+/build*/
+/.cache/
+*.exe
+*.o
+*.obj
+*.out
+*.pdb
+__pycache__/
+.DS_Store

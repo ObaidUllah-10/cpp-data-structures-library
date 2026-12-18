@@ -1,0 +1,3 @@
+learn: 3; unique words: 3
+prefix ca: true; exact ca: false
+car after erase: false; cart survives: true

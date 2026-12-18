@@ -1,0 +1,4 @@
+0 -- 2 costs 1
+1 -- 2 costs 2
+1 -- 3 costs 3
+minimum spanning tree cost: 6; components: 1
