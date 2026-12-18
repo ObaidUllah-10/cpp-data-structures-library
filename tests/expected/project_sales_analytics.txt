@@ -1,0 +1,5 @@
+Days: 5
+Total: 640
+Peak: 200
+After day 1 correction: 660
+Window [1,4) total: 450

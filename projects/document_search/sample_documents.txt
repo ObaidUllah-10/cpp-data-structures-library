@@ -1,0 +1,3 @@
+Containers|C++ data structures include vectors and queues.
+Graphs|Graph algorithms use queues and data structures.
+Concurrency|C++20 threads coordinate parallel jobs.

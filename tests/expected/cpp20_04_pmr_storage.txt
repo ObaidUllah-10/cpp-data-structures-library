@@ -1,0 +1,2 @@
+Arena-backed labels: array graph trie
+Fixed arena bytes: 4096

@@ -2,6 +2,8 @@
 
 All types live in `namespace cppds`. Include the named header under `<cppds/...>` or use `<cppds/cppds.hpp>`. Methods listed with `size_t` indices use zero-based positions. Destructors release owned resources. This reference describes the implemented teaching interface, not an STL compatibility promise.
 
+Optional C++20 types live in `cppds::modern` and use separate headers under `<cppds/cpp20/...>`. Their API contracts are in [the C++20 guide](cpp20.md#extension-api). The core umbrella remains C++17-only.
+
 [Design contracts](design.md) · [Complexity](complexity.md) · [Examples](examples.md)
 
 ## Linear types

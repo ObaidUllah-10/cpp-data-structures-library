@@ -6,6 +6,8 @@
 
 The implementation favors inspectable algorithms, explicit ownership, checked teaching APIs, and reproducible examples. It does not aim for ABI compatibility with the standard library, allocator customization, full STL iterator conformance, or a uniform container interface where the underlying concepts differ.
 
+This page describes the C++17 core. The optional [C++20 extensions](cpp20.md) have separate contracts, including a synchronized blocking queue. The [sample projects](../projects/README.md) demonstrate composition of these interfaces.
+
 Core allocation/link/rotation/hash/range algorithms are implemented in this repository. Supporting standard containers are intentional:
 
 | Implementation | Supporting facilities |

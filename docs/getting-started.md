@@ -76,6 +76,8 @@ The `ctest --test-dir` option requires CMake 3.20+. With CMake 3.16–3.19, chan
 | --- | --- | --- |
 | `CPPDS_BUILD_TESTS` | `ON` | Build the test runner and register tests |
 | `CPPDS_BUILD_EXAMPLES` | `ON` | Build all example programs |
+| `CPPDS_BUILD_PROJECTS` | `ON` | Build the three C++17 sample projects |
+| `CPPDS_BUILD_CPP20` | `OFF` | Enable C++20 tests, examples, and the pipeline project (subject to the other build switches) |
 | `CPPDS_BUILD_BENCHMARKS` | `OFF` | Build the lookup experiment |
 | `CPPDS_SANITIZE` | `OFF` | Add ASan/UBSan flags for GCC/Clang targets |
 
@@ -96,6 +98,7 @@ Copy the `include/cppds` directory into an include location, or use the reposito
 ```cmake
 set(CPPDS_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 set(CPPDS_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(CPPDS_BUILD_PROJECTS OFF CACHE BOOL "" FORCE)
 add_subdirectory(path/to/cpp-data-structures-library cppds-build)
 add_executable(my_app main.cpp)
 target_link_libraries(my_app PRIVATE cppds::cppds)
@@ -116,6 +119,10 @@ target_link_libraries(my_app PRIVATE cppds::cppds)
 ```
 
 Configure the consumer with `-DCMAKE_PREFIX_PATH=/absolute/path/to/cppds-install`. The [consumer smoke test](../tests/consumer/CMakeLists.txt) demonstrates a complete minimal project.
+
+For modern headers, link `cppds::cppds20` instead of `cppds::cppds`. It requests C++20 and the platform's thread library through CMake's `Threads::Threads`; no third-party thread package is needed. Both interface targets are installed even when building the optional C++20 demonstrations is disabled. The C++17 umbrella header does not include modern headers.
+
+Run `python scripts/verify.py --cpp20` or configure with `-DCPPDS_BUILD_CPP20=ON` to check the modern programs. Direct GCC/Clang commands need `-std=c++20 -pthread -I include`. MSVC uses `/std:c++20 /EHsc /I include`. A compiler and standard library implementing concepts, ranges, coroutines, `jthread`, and stop-aware `condition_variable_any` waits are required; a language-mode flag alone is not sufficient. See [the advanced guide](cpp20.md).
 
 ## Common setup problems
 

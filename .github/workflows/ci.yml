@@ -21,9 +21,9 @@ jobs:
         with:
           python-version: '3.x'
       - name: Tests, expected output, header isolation, and local links
-        run: python scripts/verify.py --compiler '${{ matrix.compiler }}' --benchmark
+        run: python scripts/verify.py --compiler '${{ matrix.compiler }}' --benchmark --cpp20
       - name: Configure CMake
-        run: cmake -S . -B build/cmake -DCMAKE_CXX_COMPILER='${{ matrix.compiler }}' -DCMAKE_BUILD_TYPE=Release -DCPPDS_BUILD_BENCHMARKS=ON
+        run: cmake -S . -B build/cmake -DCMAKE_CXX_COMPILER='${{ matrix.compiler }}' -DCMAKE_BUILD_TYPE=Release -DCPPDS_BUILD_BENCHMARKS=ON -DCPPDS_BUILD_CPP20=ON
       - name: Build
         run: cmake --build build/cmake --parallel 2
       - name: CTest
@@ -31,7 +31,7 @@ jobs:
       - name: Install package
         run: cmake --install build/cmake --prefix '${{ github.workspace }}/build/install'
       - name: Configure consumer
-        run: cmake -S tests/consumer -B build/consumer -DCMAKE_CXX_COMPILER='${{ matrix.compiler }}' -DCMAKE_PREFIX_PATH='${{ github.workspace }}/build/install'
+        run: cmake -S tests/consumer -B build/consumer -DCMAKE_CXX_COMPILER='${{ matrix.compiler }}' -DCMAKE_PREFIX_PATH='${{ github.workspace }}/build/install' -DCPPDS_CONSUMER_CPP20=ON
       - name: Build consumer
         run: cmake --build build/consumer --parallel 2
       - name: Test consumer
@@ -42,7 +42,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Configure MSVC
-        run: cmake -S . -B build/cmake -DCPPDS_BUILD_BENCHMARKS=ON
+        run: cmake -S . -B build/cmake -DCPPDS_BUILD_BENCHMARKS=ON -DCPPDS_BUILD_CPP20=ON
       - name: Build
         run: cmake --build build/cmake --config Release --parallel 2
       - name: Test
@@ -50,7 +50,7 @@ jobs:
       - name: Install package
         run: cmake --install build/cmake --config Release --prefix '${{ github.workspace }}/build/install'
       - name: Configure consumer
-        run: cmake -S tests/consumer -B build/consumer -DCMAKE_PREFIX_PATH='${{ github.workspace }}/build/install'
+        run: cmake -S tests/consumer -B build/consumer -DCMAKE_PREFIX_PATH='${{ github.workspace }}/build/install' -DCPPDS_CONSUMER_CPP20=ON
       - name: Build consumer
         run: cmake --build build/consumer --config Release --parallel 2
       - name: Test consumer
@@ -67,4 +67,4 @@ jobs:
         env:
           ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
           UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
-        run: python scripts/verify.py --compiler clang++ --sanitize
+        run: python scripts/verify.py --compiler clang++ --sanitize --cpp20

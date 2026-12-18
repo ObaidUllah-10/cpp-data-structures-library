@@ -19,6 +19,19 @@ Every file has its own `main()`. Compile one file at a time with `-std=c++17 -I 
 | [11_dependency_scheduler](../examples/11_dependency_scheduler.cpp) | Topological ordering and cycle detection | [Output](../tests/expected/11_dependency_scheduler.txt) |
 | [12_custom_types](../examples/12_custom_types.cpp) | User-defined records, comparators, hashes | [Output](../tests/expected/12_custom_types.txt) |
 
+## Optional C++20 examples
+
+Build with `python scripts/verify.py --cpp20` or CMake's `CPPDS_BUILD_CPP20=ON`. These files need `-std=c++20`; the original twelve programs remain C++17.
+
+| Program / CMake target | Lesson | Expected output |
+| --- | --- | --- |
+| [cpp20_01_ranges_span](../examples/cpp20/01_ranges_span.cpp) | Lazy views, constrained collection, spans, projections | [Output](../tests/expected/cpp20_01_ranges_span.txt) |
+| [cpp20_02_concepts_constexpr](../examples/cpp20/02_concepts_constexpr.cpp) | Concepts, constexpr ring, consteval, bit utilities, spaceship comparison | [Output](../tests/expected/cpp20_02_concepts_constexpr.txt) |
+| [cpp20_03_coroutine_traversal](../examples/cpp20/03_coroutine_traversal.cpp) | Owning generator and lazy graph traversal | [Output](../tests/expected/cpp20_03_coroutine_traversal.txt) |
+| [cpp20_04_pmr_storage](../examples/cpp20/04_pmr_storage.cpp) | Arena allocation, nested allocator propagation, ranges sorting | [Output](../tests/expected/cpp20_04_pmr_storage.txt) |
+
+The [sample project index](../projects/README.md) covers larger applications with their own command-line inputs. See [the advanced guide](cpp20.md) for version boundaries and lifetime rules.
+
 ## Suggested workflow
 
 Read the source and predict the output before opening its fixture. Run it, change one input, and explain the difference. Do not update expected output just to silence a failing test: first check the intended behavior independently.

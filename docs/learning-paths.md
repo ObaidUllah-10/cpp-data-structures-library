@@ -40,10 +40,13 @@ Prerequisites: object lifetime, copy/move semantics, exception safety, and algor
 4. Read [cache composition](cache.md). Explain why copying the list and map members independently would break their relationship.
 5. Run the [benchmark](testing.md#benchmark-methodology) and change the hit ratio. Keep your conclusions limited to the measured workload.
 6. Complete exercises 10–14, then explore the [external library catalog](ecosystem.md).
+7. Follow [C++20 and advanced C++](cpp20.md), then study the [parallel pipeline](../projects/task_pipeline/README.md). Explain why close-and-drain differs from cancellation.
 
 Checkpoint: describe a container's invariant, supported type requirements, iterator/reference invalidation, time complexity, and behavior on failure before optimizing it.
 
 ## Suggested mini-projects
+
+Four complete starting points are now available in [projects/](../projects/README.md). Each separates application logic from its CLI and includes automated tests. The table below suggests further extensions.
 
 | Project | Reuse | Extension to implement |
 | --- | --- | --- |

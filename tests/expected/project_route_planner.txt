@@ -1,0 +1,2 @@
+Cheapest route: Home -> Park -> Library -> Office
+Total cost: 6

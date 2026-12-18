@@ -4,10 +4,11 @@ Thank you for helping make the examples clear and the implementations easier to 
 
 ## Development
 
-Use C++17 and portable standard headers. Keep public code under `include/cppds/` and namespace `cppds`. Follow the existing four-space C++ indentation and descriptive naming. Avoid global `using namespace std`, compiler-specific builtins, and unnecessary dependencies.
+Keep the core compatible with C++17 and portable standard headers. Optional C++20 code belongs under `include/cppds/cpp20/` in namespace `cppds::modern`; do not add it to the core umbrella. Follow the existing four-space C++ indentation and descriptive naming. Avoid global `using namespace std`, compiler-specific builtins, and unnecessary dependencies.
 
 ```sh
 python scripts/verify.py
+python scripts/verify.py --cpp20
 ```
 
 For MSVC, use the CMake/CTest instructions in [getting started](docs/getting-started.md). Run relevant sanitizers when changing ownership, indexing, or pointer/link manipulation.
